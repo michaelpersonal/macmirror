@@ -3,6 +3,7 @@ import SwiftUI
 
 class MirrorWindowController {
     private var window: NSWindow?
+    private let cameraManager = CameraManager()
     
     var isVisible: Bool {
         window?.isVisible ?? false
@@ -21,6 +22,7 @@ class MirrorWindowController {
             createWindow()
         }
         
+        cameraManager.start()
         window?.center()
         window?.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -28,10 +30,11 @@ class MirrorWindowController {
     
     func hide() {
         window?.orderOut(nil)
+        cameraManager.stop()
     }
     
     private func createWindow() {
-        let contentView = NSHostingView(rootView: MirrorView())
+        let contentView = NSHostingView(rootView: MirrorView(cameraManager: cameraManager))
         
         window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 450, height: 450),

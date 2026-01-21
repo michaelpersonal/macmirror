@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2A8475CE64ACE2A73250F037 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A9243D4392A482A0CB07D9 /* AppDelegate.swift */; };
 		A3D95B00CED23DECA855C24B /* MacMirrorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4857635092103A53724265CF /* MacMirrorApp.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		4857635092103A53724265CF /* MacMirrorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacMirrorApp.swift; sourceTree = "<group>"; };
 		9689AAA85645FE51DB3EBE9D /* MacMirror.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMirror.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B9A9243D4392A482A0CB07D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D106FA3691A86BE7B74B6478 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -20,6 +22,7 @@
 		43F9AB88FB6F6BB471CBDCF2 /* MacMirror */ = {
 			isa = PBXGroup;
 			children = (
+				B9A9243D4392A482A0CB07D9 /* AppDelegate.swift */,
 				D106FA3691A86BE7B74B6478 /* Info.plist */,
 				4857635092103A53724265CF /* MacMirrorApp.swift */,
 			);
@@ -95,6 +98,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A8475CE64ACE2A73250F037 /* AppDelegate.swift in Sources */,
 				A3D95B00CED23DECA855C24B /* MacMirrorApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

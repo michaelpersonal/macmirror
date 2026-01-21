@@ -13,30 +13,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         
         if let button = statusItem?.button {
-            button.image = NSImage(systemSymbolName: "circle.circle", accessibilityDescription: "MacMirror")
-            button.action = #selector(toggleMirror)
+            button.image = NSImage(systemSymbolName: "circle.circle.fill", accessibilityDescription: "MacMirror")
+            button.action = #selector(handleClick)
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
             button.target = self
-            
-            // Left-click action (not right-click menu)
-            button.sendAction(on: [.leftMouseUp])
         }
-        
-        // Setup right-click menu separately
-        setupMenu()
     }
     
-    private func setupMenu() {
+    @objc private func handleClick(_ sender: NSStatusBarButton) {
+        guard let event = NSApp.currentEvent else { return }
+        
+        if event.type == .rightMouseUp {
+            showMenu()
+        } else {
+            mirrorWindow.toggle()
+        }
+    }
+    
+    private func showMenu() {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "About MacMirror", action: #selector(showAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(quitApp), keyEquivalent: "q"))
         
-        // Attach menu for right-click
-        statusItem?.button?.menu = menu
-    }
-    
-    @objc private func toggleMirror() {
-        mirrorWindow.toggle()
+        statusItem?.menu = menu
+        statusItem?.button?.performClick(nil)
+        statusItem?.menu = nil
     }
     
     @objc private func showAbout() {

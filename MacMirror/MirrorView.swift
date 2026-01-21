@@ -2,7 +2,7 @@ import SwiftUI
 
 struct MirrorView: View {
     @ObservedObject var cameraManager: CameraManager
-    @State private var ringBrightness: Double = 0.4
+    @AppStorage("ringBrightness") private var ringBrightness: Double = 0.4
     
     private let ringWidth: CGFloat = 25
     private let mirrorSize: CGFloat = 450

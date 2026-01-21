@@ -6,6 +6,9 @@ class MirrorWindowController {
     private let cameraManager = CameraManager()
     private var eventMonitor: Any?
     
+    private let windowWidth: CGFloat = 530
+    private let windowHeight: CGFloat = 410
+    
     var isVisible: Bool {
         window?.isVisible ?? false
     }
@@ -28,7 +31,7 @@ class MirrorWindowController {
         // Animate in
         window?.alphaValue = 0
         window?.setFrame(
-            NSRect(x: 0, y: 0, width: 420, height: 420),
+            NSRect(x: 0, y: 0, width: windowWidth - 20, height: windowHeight - 20),
             display: false
         )
         window?.center()
@@ -40,9 +43,9 @@ class MirrorWindowController {
             context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             window?.animator().alphaValue = 1
             window?.animator().setFrame(
-                NSRect(x: (window?.frame.origin.x ?? 0) - 15,
-                       y: (window?.frame.origin.y ?? 0) - 15,
-                       width: 450, height: 450),
+                NSRect(x: (window?.frame.origin.x ?? 0) - 10,
+                       y: (window?.frame.origin.y ?? 0) - 10,
+                       width: windowWidth, height: windowHeight),
                 display: true
             )
         }
@@ -67,7 +70,7 @@ class MirrorWindowController {
         let contentView = NSHostingView(rootView: MirrorView(cameraManager: cameraManager))
         
         window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 450, height: 450),
+            contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight),
             styleMask: [.borderless],
             backing: .buffered,
             defer: false
@@ -78,10 +81,6 @@ class MirrorWindowController {
         window?.backgroundColor = .clear
         window?.level = .floating
         window?.hasShadow = true
-        
-        window?.contentView?.wantsLayer = true
-        window?.contentView?.layer?.cornerRadius = 225
-        window?.contentView?.layer?.masksToBounds = true
     }
     
     private func startEventMonitor() {

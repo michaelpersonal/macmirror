@@ -43,6 +43,7 @@ struct MirrorView: View {
                 .clipShape(Circle())
         }
         .frame(width: mirrorSize, height: mirrorSize)
+        .shadow(color: .black.opacity(0.3), radius: 20, x: 0, y: 10)
         .onScrollWheel { delta in
             withAnimation(.easeOut(duration: 0.1)) {
                 let newBrightness = ringBrightness - delta * 0.01

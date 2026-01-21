@@ -1,6 +1,6 @@
 # MacMirror Design
 
-> A lightweight macOS menu bar app that shows a circular mirror with an LED ring light frame.
+> A lightweight macOS menu bar app that shows a rectangular mirror with an LED frame strip.
 
 ## Overview
 
@@ -9,18 +9,18 @@
 **Core Experience:**
 - Click menu bar icon → mirror appears centered on screen
 - See yourself reflected (horizontally flipped, like a real mirror)
-- Glowing LED ring surrounds the circular video feed
-- Scroll to adjust ring brightness
+- Clean white LED frame strip with warm diffuse glow
+- Button controls to toggle light and adjust brightness
 - Click menu bar icon again (or Esc) → mirror hides instantly
 - Camera turns off when hidden (privacy + battery)
 
 ## Visual Design
 
-- **Shape:** Circular, ~450px diameter
-- **Window:** Borderless, no title bar, floats above normal windows
-- **Video:** Fills the circle, horizontally flipped (mirror-style)
-- **LED Ring:** Soft gradient glow around the edge, ~20-30px wide, warm white color
-- **Shadow:** Subtle shadow beneath to make it "float" on screen
+- **Shape:** Rectangular, 480 × 360 pixels
+- **Window:** Borderless, rounded corners (16px radius), floats above normal windows
+- **Video:** Fills the rectangle, horizontally flipped (mirror-style)
+- **LED Frame:** Clean white strip around the inner edge with warm diffuse glow behind
+- **Controls:** Bottom-right corner - light on/off toggle, brightness +/- buttons (appear on hover)
 
 ## Technical Approach
 
@@ -38,9 +38,9 @@
 | Component | Responsibility |
 |-----------|---------------|
 | Menu Bar Controller | Status item icon, click to toggle mirror |
-| Mirror Window | Borderless, circular-masked NSWindow |
+| Mirror Window | Borderless, rectangular NSWindow |
 | Camera Manager | AVCaptureSession, starts/stops with visibility |
-| Ring Light View | SwiftUI radial gradient, animates brightness |
+| Mirror View | SwiftUI view with LED frame and controls |
 
 **Camera Handling:**
 - Request permission on first launch
@@ -57,15 +57,17 @@
 ## Interactions
 
 **Brightness Control:**
-- Scroll wheel anywhere on mirror → adjusts ring brightness
-- Range: 0% (barely visible) → 100% (bright glow)
-- Default: ~40%
+- **Light button (💡):** Toggle LED frame on/off
+- **Plus button (+):** Increase brightness by 10%
+- **Minus button (-):** Decrease brightness by 10%
+- Range: 20% → 100%
 - Preference saved between sessions
+- Controls appear on hover
 
 **Menu Bar:**
-- Icon: small circle with ring (suggests mirror/ring light)
+- Icon: filled circle (suggests mirror)
 - Left-click: toggle mirror on/off
-- Right-click: menu with "Quit MacMirror" and "About"
+- Right-click: menu with "About MacMirror" and "Quit"
 
 **Animations:**
 - Show: scale-up + fade-in (0.2s)
@@ -74,7 +76,7 @@
 
 **Edge Cases:**
 - Camera permission denied → message with link to System Preferences
-- Camera in use → "Camera busy" message in circle
+- Camera in use → "Camera busy" message
 - Multiple displays → appears on display where menu bar was clicked
 
 ## Out of Scope (v1)
@@ -84,8 +86,7 @@ Intentionally omitted to keep it simple:
 - ❌ Screenshot/photo capture
 - ❌ Video recording
 - ❌ Filters or effects
-- ❌ Ring color temperature adjustment
-- ❌ Multiple window shapes
+- ❌ Color temperature adjustment
 - ❌ Resizing
 - ❌ Settings window
 - ❌ Keyboard shortcut
@@ -97,3 +98,4 @@ Only if needed after using v1:
 - Launch at login option
 - Draggable position (remember placement)
 - Keyboard shortcut toggle
+- Color temperature for LED frame
